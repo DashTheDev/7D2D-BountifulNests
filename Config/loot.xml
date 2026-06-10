@@ -1,0 +1,25 @@
+<configs>
+	<set xpath="/lootcontainers/lootgroup[@name='groupBirdNest01']/@count">all</set>
+	<set xpath="/lootcontainers/lootgroup[@name='groupBirdNest01']">
+		<item name="resourceFeather" count="3,8"/>
+		<item name="foodEgg" count="1"/>
+	</set>
+	
+	<set xpath="/lootcontainers/lootgroup[@name='groupBirdNest02']">
+		<item name="resourceFeather" count="1,7" />
+		<item name="foodEgg" count="1,2" />
+	</set>
+	
+	<insertAfter xpath="/lootcontainers/lootgroup[@name='groupBirdNest02']">
+		<lootgroup name="groupBirdNest03" count="1,2">
+			<item name="resourceFeather" count="2,10"/>
+			<item name="foodEgg" count="2,4"/>
+		</lootgroup>
+	</insertAfter>
+
+	<set xpath="/lootcontainers/lootgroup[@name='groupBirdNest']">
+		<item group="groupBirdNest01" count="1"/>
+		<item group="groupBirdNest02" loot_prob_template="high" force_prob="true"/>
+		<item group="groupBirdNest03" loot_prob_template="low" force_prob="true"/>
+	</set>
+</configs>
